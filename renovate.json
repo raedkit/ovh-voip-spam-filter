@@ -6,37 +6,67 @@
     ":dependencyDashboard",
     "schedule:weekly"
   ],
-  "labels": ["dependencies"],
+  "labels": [
+    "dependencies"
+  ],
   "rebaseWhen": "behind-base-branch",
   "prConcurrentLimit": 5,
   "packageRules": [
     {
       "description": "Group Python deps into a single PR",
-      "matchManagers": ["pip_requirements", "pep621"],
+      "matchManagers": [
+        "pip_requirements",
+        "pep621"
+      ],
       "groupName": "python deps"
     },
     {
       "description": "Group GitHub Actions into a single PR",
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "github actions"
     },
     {
       "description": "Group Dockerfile base updates into a single PR",
-      "matchManagers": ["dockerfile"],
+      "matchManagers": [
+        "dockerfile"
+      ],
       "groupName": "docker base image"
     },
     {
       "description": "Auto-merge minor/patch updates of dev tools",
-      "matchManagers": ["pep621"],
-      "matchDepNames": ["ruff", "mypy", "pytest", "mkdocs", "mkdocs-material"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepNames": [
+        "ruff",
+        "mypy",
+        "pytest",
+        "mkdocs",
+        "mkdocs-material"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "automerge": true,
       "automergeType": "pr",
       "platformAutomerge": true
     }
   ],
   "vulnerabilityAlerts": {
-    "labels": ["security"],
-    "automerge": false
-  }
+    "enabled": true,
+    "labels": [
+      "security"
+    ],
+    "minimumReleaseAge": null,
+    "internalChecksFilter": "none",
+    "automerge": true,
+    "automergeType": "pr",
+    "automergeStrategy": "squash",
+    "platformAutomerge": false,
+    "ignoreTests": false
+  },
+  "osvVulnerabilityAlerts": true
 }
